@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Juggling braids</title>
+	<script type="text/javascript" src="jugg.js"></script>
+		<link href="https://fonts.googleapis.com/css?family=Work+Sans:400,300,600" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<div id="jugg_wrapper">
+		<div id="jugg_first">
+			<h5>Generate juggling diagrams and juggling braids from bounded affine permutations</h5>
+			<p style="width: 50%;">
+				Code written by Johan Asplund that accompanies the paper [<a href="#references">ABCSCLW24</a>]. Mathematical context and definitions of juggling diagrams, juggling braids and positroid strata are found in [<a href="#references">ABCSCLW24</a>]. See also [<a href="#references">KLS13</a>] and [<a href="#references">CGGS21</a>].
+				<br><br>
+				<b>Input</b>: A k-bounded affine permutation f = [a<sub>1</sub>,...,a<sub>n</sub>] without the brackets. <br>
+				<b>Output</b>: The corresponding juggling diagram, juggling braid and positroid pair.<br>
+				<small>Warning: Erroneous inputs will either silently fail or generate a nonsensical diagram.</small>
+			</p>
+			<label for="affine_perm1">k-bounded affine permutation 1:</label>
+			<input type="text" id="affine_perm1" value="3,4,9,6,7,12,8"><br>
+			<input type="button" value="Generate juggling braid 1" onclick="draw_juggling_braid(1)">
+			<input type="button" value="Generate cyclic juggling braid 1" onclick="draw_juggling_braid(1,true)"><br><br>
+			<label for="affine_perm2">k-bounded affine permutation 2:</label>
+			<input type="text" id="affine_perm2" value="4,6,7,8,10"><br>
+			<input type="button" value="Generate juggling braid 2" onclick="draw_juggling_braid(2)">
+			<input type="button" value="Generate cyclic juggling braid 2" onclick="draw_juggling_braid(2,true)"><br><br>
+			<input type="button" value="Example 1" onclick="ex(1)">
+			<input type="button" value="Example 2" onclick="ex(2)">
+			<input type="button" value="Example 3" onclick="ex(3)">
+			<input type="button" value="Example 4" onclick="ex(4)">
+			<input type="button" value="Example 5" onclick="ex(5)">
+			<input type="button" value="Example 6" onclick="ex(6)">
+			<br><br>
+			Juggling braid 1: <span id="braid1"></span>
+			<br>
+			Corresponding positroid pair: <span id="positroid1"></span>
+			<br><br>
+			<canvas id="braid_diagram1" width="960" height="247" style="border: 1px solid black;"></canvas>
+			<br><br>
+			Juggling braid 2: <span id="braid2"></span>
+			<br>
+			Corresponding positroid pair: <span id="positroid2"></span>
+			<br><br>
+			<canvas id="braid_diagram2" width="960" height="247" style="border: 1px solid black;"></canvas>
+			<h5 id="references">References</h5>
+		<table style="border:none;">
+			<tr >
+				<td style="border:none; vertical-align:top; padding-right: 2em;">[ABCSCLW24]</td>
+				<td style="border:none; vertical-align:top; padding-right: 2em;">Johan Asplund, Youngjin Bae, Orsola Capovilla-Searle, Marco Castronovo, Caitlin Leverson, and Angela Wu. Lagrangian cobordism of positroid links. <em>Pacific J. Math.</em>, 332(1):1–21, 2024. [<a href="https://arxiv.org/abs/2305.16232">arxiv</a>]</td>
+			</tr>
+			<tr>
+				<td style="border:none; vertical-align:top; padding-right: 2em;">[CGGS21]</td>
+				<td style="border:none; vertical-align:top; padding-right: 2em;">Roger Casals, Eugene Gorsky, Mikhail Gorsky, and José Simental. Positroid links and braid varieties. 2021. [<a href="https://arxiv.org/abs/2105.13948">arxiv</a>]</td>
+			</tr>
+			<tr>
+				<td style="border:none; vertical-align:top; padding-right: 2em;">[KLS13]</td>
+				<td style="border:none; vertical-align:top; padding-right: 2em;">Allen Knutson, Thomas Lam, and David E. Speyer. Positroid varieties: juggling and geometry. Compos. Math., 149(10):1710–1752, 2013. [<a href="https://arxiv.org/abs/1111.3660">arxiv</a>]</td>
+			</tr>
+		</table>
+		</div>
+		<div id="jugg_second">
+			<h5>Generate positroid strata for complex Grassmannians</h5>
+			Code generating positroid strata is originally due to Marco Castronovo.<br>
+			<small>For n &le; 4, covering relations between the positroid strata are shown.</small><br>
+			<small>For n &ge; 7 the program might take too long to generate strata in which case closing the page and reloading will reset it.</small> <br>
+			<label for="gr_k">k:</label>
+			<input type="text" id="gr_k" value="2"><br>
+			<label for="gr_n">n:</label>
+			<input type="text" id="gr_n" value="4"><br><br>
+			<input type="button" value="Generate positroid strata of Gr(k,n)" onclick="generate_positroids()">
+			<div id="box" style="width: 400px; height:600px; border: 1px solid black; overflow: auto; padding: 10px;"></div>
+		</div>
+	</div>
+</body>
+</html>
